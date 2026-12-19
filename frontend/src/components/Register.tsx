@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
 import { Form, Button, Card, Container, Row, Col } from 'react-bootstrap';
-import axios from 'axios';
+import api, { errorMessage } from '../api';
 import { useNavigate } from 'react-router-dom';
 
-const Register: React.FC = () => {
+interface RegisterProps {
+    onRegister: () => void;
+}
+
+const Register: React.FC<RegisterProps> = ({ onRegister }) => {
     const [name, setName] = useState('');
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
@@ -14,18 +18,19 @@ const Register: React.FC = () => {
     const handleRegister = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-            const response = await axios.post('/api/register', {
+            const response = await api.post('/api/register', {
                 name,
                 username,
                 password,
                 email,
             });
-            if (response.status === 200) {
-                alert('Registration successful');
-                navigate('/');
+            if (response.status === 201) {
+                localStorage.setItem('token', response.data.token);
+                onRegister();
+                navigate('/home');
             }
         } catch (error) {
-            setError('Email already in use or other error.');
+            setError(errorMessage(error, 'Registration failed. Please try again.'));
         }
     };
 
@@ -67,7 +72,7 @@ const Register: React.FC = () => {
                                 <Form.Group controlId="password" className="mb-3">
                                     <Form.Control
                                         type="password"
-                                        placeholder="Enter password"
+                                        placeholder="Enter password (min. 8 characters)"
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
                                         required

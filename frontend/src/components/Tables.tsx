@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {Table, Modal, Button, Form, InputGroup} from 'react-bootstrap';
 import Calendar from 'react-calendar';
 import 'react-calendar/dist/Calendar.css';
-import axios from 'axios';
+import api from '../api';
 import './calendar.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
@@ -29,7 +29,7 @@ const CompanyTable: React.FC = () => {
 
     // Fetch all companies on component mount
     const fetchCompanies = async () => {
-        const response = await axios.get('/api/companies');
+        const response = await api.get('/api/companies');
         setCompanies(response.data);
     };
 
@@ -61,7 +61,7 @@ const CompanyTable: React.FC = () => {
     // Handle saving edited company
     const handleSaveCompany = async () => {
         if (selectedCompany) {
-            await axios.put(`/api/companies/${selectedCompany.id}`, selectedCompany);
+            await api.put(`/api/companies/${selectedCompany.id}`, selectedCompany);
             fetchCompanies(); // Refresh the list after updating
             setShowModal(false);
         }
@@ -70,14 +70,14 @@ const CompanyTable: React.FC = () => {
     // Handle delete company
     const handleDeleteCompany = async () => {
         if (selectedCompany && selectedCompany.id) {
-            await axios.delete(`/api/companies/${selectedCompany.id}`);
+            await api.delete(`/api/companies/${selectedCompany.id}`);
             fetchCompanies(); // Refresh the list after deleting
             setShowModal(false);
         }
     };
 
     // Group companies by their status
-    const pendingCompanies = companies.filter(company => company.status === "pending");
+    const pendingCompanies = companies.filter(company => company.status === "Pending");
     const waitingCompanies = companies.filter(company => company.status === "Waiting");
     const negativeCompanies = companies.filter(company => company.status === "Negative");
     const positiveCompanies = companies.filter(company => company.status === "Positive");
@@ -319,7 +319,7 @@ const CompanyTable: React.FC = () => {
                                     name="meetingDate"
                                     value={selectedCompany.meetingDate || ""}
                                     onChange={handleChange}
-                                    disabled={selectedCompany.status === "pending"}
+                                    disabled={selectedCompany.status === "Pending"}
                                 />
                             </Form.Group>
                         </Form>

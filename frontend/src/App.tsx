@@ -9,13 +9,14 @@ import Footer from './components/Footer';
 import AppNavbar from "./components/Navbar";
 
 const App: React.FC = () => {
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [isAuthenticated, setIsAuthenticated] = useState(() => localStorage.getItem('token') !== null);
 
     const handleLogin = () => {
         setIsAuthenticated(true);
     };
 
     const handleLogout = () => {
+        localStorage.removeItem('token');
         setIsAuthenticated(false);
     };
 
@@ -26,7 +27,7 @@ const App: React.FC = () => {
                 <Routes>
                     <Route path="/" element={<Navigate to="/login"/>} />
                     <Route path="/login" element={!isAuthenticated ? <Login onLogin={handleLogin} />: <Navigate to="/home" />} />
-                    <Route path="/register" element={<Register />} />
+                    <Route path="/register" element={!isAuthenticated ? <Register onRegister={handleLogin} /> : <Navigate to="/home" />} />
                     <Route path="/logout" element={<Navigate to="/" />} />
                     <Route path="/home" element={isAuthenticated ? <Home /> : <Navigate to="/" /> } />
                 </Routes>

@@ -27,7 +27,7 @@ class CompanyServiceTest {
 
         existingCompany = new Company(
                 "1", "Existing Company", "Tom Tom", "Manager", "1234567890",
-                "tom@example.com", "www.company.com", "Active", "2024-01-01",
+                "tom@example.com", "www.company.com", "Positive", "2024-01-01",
                 "Some more info", "2024-02-01"
         );
         newCompany = new Company(
@@ -74,7 +74,7 @@ class CompanyServiceTest {
     void updateCompany_shouldUpdateCompany_whenCompanyExists() {
         Company updatedCompany = new Company(
                 "1", "Updated Company", "Sara Doe", "Director", "5555555555",
-                "updated@example.com", "www.updatedcompany.com", "Inactive", "2024-03-01",
+                "updated@example.com", "www.updatedcompany.com", "Negative", "2024-03-01",
                 "Updated info", "2024-04-01"
         );
 
@@ -98,6 +98,7 @@ class CompanyServiceTest {
     }
     @Test
     void deleteCompany_shouldDeleteCompany_whenIdExists() {
+        when(companyRepository.existsById("1")).thenReturn(true);
         companyService.deleteCompany("1");
 
         verify(companyRepository).deleteById("1");
@@ -105,22 +106,37 @@ class CompanyServiceTest {
 
     @Test
     void getCompaniesByStatus_shouldReturnEmptyList_whenNoCompaniesMatchStatus() {
-        when(companyRepository.findByStatus("Inactive")).thenReturn(Collections.emptyList());
-        List<Company> result = companyService.getCompaniesByStatus("Inactive");
+        when(companyRepository.findByStatus("Negative")).thenReturn(Collections.emptyList());
+        List<Company> result = companyService.getCompaniesByStatus("Negative");
 
         assertTrue(result.isEmpty());
-        verify(companyRepository).findByStatus("Inactive");
+        verify(companyRepository).findByStatus("Negative");
     }
 
     @Test
     void getCompaniesByStatus_shouldReturnCompaniesMatchingStatus() {
         List<Company> expected = List.of(existingCompany);
 
-        when(companyRepository.findByStatus("Active")).thenReturn(expected);
-        List<Company> result = companyService.getCompaniesByStatus("Active");
+        when(companyRepository.findByStatus("Positive")).thenReturn(expected);
+        List<Company> result = companyService.getCompaniesByStatus("Positive");
 
         assertEquals(expected, result);
-        verify(companyRepository).findByStatus("Active");
+        verify(companyRepository).findByStatus("Positive");
     }
 
+
+    @Test
+    void deleteCompany_shouldThrow_whenIdDoesNotExist() {
+        when(companyRepository.existsById("missing")).thenReturn(false);
+        assertThrows(RuntimeException.class, () -> companyService.deleteCompany("missing"));
+        verify(companyRepository, never()).deleteById("missing");
+    }
+
+    @Test
+    void getCompaniesByStatus_shouldNormalizeStatusCasing() {
+        when(companyRepository.findByStatus("Pending")).thenReturn(List.of(newCompany));
+        List<Company> result = companyService.getCompaniesByStatus("pending");
+        assertEquals(List.of(newCompany), result);
+        verify(companyRepository).findByStatus("Pending");
+    }
 }

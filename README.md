@@ -7,7 +7,8 @@ Entstanden 2024 im Rahmen meiner Weiterbildung zum Java-Entwickler.
 ## Technologien
 
 **Backend**
-- Java 21, Spring Boot 3.3.4 (Spring Web, Spring Data MongoDB)
+- Java 21, Spring Boot 3.3.4 (Spring Web, Spring Security, Spring Data MongoDB)
+- JWT-Authentifizierung, BCrypt-Passwort-Hashing
 - MongoDB
 - Maven, JUnit 5, Mockito, JaCoCo
 - GitHub Actions (Build & SonarCloud-Analyse)
@@ -18,6 +19,7 @@ Entstanden 2024 im Rahmen meiner Weiterbildung zum Java-Entwickler.
 
 ## Funktionen
 
+- Registrierung und Login mit JWT; die Firmen-API ist nur mit gültigem Token erreichbar
 - Unternehmen anlegen, bearbeiten und löschen (CRUD über eine REST-API)
 - Übersichtliche Tabellen, getrennt nach Bewerbungsstatus
 - Kalenderansicht mit markierten Gesprächsterminen
@@ -32,7 +34,9 @@ Entstanden 2024 im Rahmen meiner Weiterbildung zum Java-Entwickler.
 | POST | `/api/companies` | Neues Unternehmen anlegen |
 | PUT | `/api/companies/{id}` | Unternehmen aktualisieren |
 | DELETE | `/api/companies/{id}` | Unternehmen löschen |
-| GET | `/api/companies/{status}` | Unternehmen nach Status filtern |
+| GET | `/api/companies/status/{status}` | Unternehmen nach Status filtern |
+| POST | `/api/register` | Neuen Benutzer registrieren (öffentlich, gibt JWT zurück) |
+| POST | `/api/login` | Anmelden (öffentlich, gibt JWT zurück) |
 
 ## Lokal ausführen
 
@@ -42,9 +46,12 @@ Backend (Port 8080):
 
 ```bash
 export MONGO_URI="<MongoDB-Verbindungszeichenfolge>"
+export JWT_SECRET="<mindestens 32 Zeichen langer, geheimer Schlüssel>"
 cd backend
 mvn spring-boot:run
 ```
+
+`JWT_SECRET` ist Pflicht: ohne einen mindestens 32 Zeichen langen Schlüssel startet das Backend nicht. Optional kann `JWT_EXPIRATION_MS` die Token-Gültigkeit in Millisekunden setzen (Standard: 24 Stunden).
 
 Frontend (Vite-Dev-Server, leitet `/api`-Anfragen an `localhost:8080` weiter):
 
@@ -63,4 +70,4 @@ mvn test
 
 ## Hinweis zum Projektstand
 
-Die Login- und Registrierungsseiten im Frontend sind als Oberfläche vorhanden; eine echte Authentifizierung ist noch nicht umgesetzt. Das Projekt ist ein Lern- und Abschlussprojekt und keine produktiv betriebene Anwendung.
+Registrierung und Login sind vollständig umgesetzt: Passwörter werden mit BCrypt gehasht, die API ist per JWT geschützt. Das Projekt ist ein Lern- und Abschlussprojekt und keine produktiv betriebene Anwendung.

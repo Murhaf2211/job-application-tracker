@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Button, Form } from 'react-bootstrap';
-import axios from 'axios';
+import api, { errorMessage } from '../api';
 import './calendar.css';
 
 const Sidebar = () => {
+    const [error, setError] = useState<string | null>(null);
     const [formData, setFormData] = useState({
         name: '',
         contactPerson: '',
@@ -11,7 +12,7 @@ const Sidebar = () => {
         phone: '',
         email: '',
         companyWebPage: '',
-        status: 'pending',
+        status: 'Pending',
         date: '',
         moreInfo: '',
         meetingDate:''
@@ -24,9 +25,10 @@ const Sidebar = () => {
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        axios.post('/api/companies', formData)
+        api.post('/api/companies', formData)
             .then(response => {
                 console.log("Company added successfully:", response.data);
+                setError(null);
                 setFormData({
                     name: '',
                     contactPerson: '',
@@ -34,13 +36,13 @@ const Sidebar = () => {
                     phone: '',
                     email: '',
                     companyWebPage: '',
-                    status: 'pending',
+                    status: 'Pending',
                     date: '',
                     moreInfo: '',
                     meetingDate:''
                 });
             })
-            .catch(error => console.error("Error adding company:", error));
+            .catch(error => setError(errorMessage(error, 'Could not add company.')));
     };
 
     return (
@@ -120,10 +122,10 @@ const Sidebar = () => {
                         value={formData.status}
                         onChange={handleChange}
                     >
-                        <option value="pending">Pending</option>
-                        <option value="waiting">Waiting</option>
-                        <option value="negative">Negative</option>
-                        <option value="positive">Positive</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Waiting">Waiting</option>
+                        <option value="Negative">Negative</option>
+                        <option value="Positive">Positive</option>
                     </Form.Control>
                 </Form.Group>
                 <br/>
@@ -161,6 +163,7 @@ const Sidebar = () => {
                 </Form.Group>
                 <br/>
                 <hr/>
+                {error && <p className="text-danger">{error}</p>}
                 <Button variant="primary" type="submit">
                     Add Company
                 </Button>
