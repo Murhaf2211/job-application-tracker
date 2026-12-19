@@ -1,6 +1,7 @@
 import { Navbar, Nav, Container, Button } from 'react-bootstrap';
 import React from "react";
 import {useNavigate} from "react-router-dom";
+import { LanguageSwitcher, useI18n } from '../i18n';
 
 interface NavbarProps {
     isAuthenticated: boolean;
@@ -11,6 +12,7 @@ interface NavbarProps {
 const AppNavbar : React.FC<NavbarProps> = ({ isAuthenticated, onLogout, }) => {
 
     const navigate = useNavigate();
+    const { t } = useI18n();
 
     const handlelogout = () => {
         onLogout();
@@ -33,14 +35,15 @@ const AppNavbar : React.FC<NavbarProps> = ({ isAuthenticated, onLogout, }) => {
                 </Navbar.Brand>
                 <Navbar.Toggle aria-controls="basic-navbar-nav" />
                 <Navbar.Collapse id="basic-navbar-nav">
-                    <Nav className="ms-auto">
+                    <Nav className="ms-auto align-items-center">
+                        <LanguageSwitcher />
                         {isAuthenticated ? (
                             <Button variant="outline-light" onClick={handlelogout}>
-                             Logout
+                             {t('logout')}
                             </Button>
                             ) : (
                                 <Button variant="outline-light" onClick={handlelogout}>
-                                   Login
+                                   {t('login')}
                                 </Button>
                             )}
                     </Nav>

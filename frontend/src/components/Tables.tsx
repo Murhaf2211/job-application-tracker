@@ -6,6 +6,7 @@ import api from '../api';
 import './calendar.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
+import { useI18n } from '../i18n';
 
 interface Company {
     id?: string;
@@ -22,6 +23,7 @@ interface Company {
 }
 
 const CompanyTable: React.FC = () => {
+    const { t, lang } = useI18n();
     const [companies, setCompanies] = useState<Company[]>([]);
     const [selectedCompany, setSelectedCompany] = useState<Company | null>(null);
     const [showModal, setShowModal] = useState(false);
@@ -94,7 +96,7 @@ const CompanyTable: React.FC = () => {
             const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
             window.open(googleMapsUrl, '_blank');
         } else {
-            alert("Please enter an address to search.");
+            alert(t('enterAddressAlert'));
         }
     };
 
@@ -108,47 +110,44 @@ const CompanyTable: React.FC = () => {
                     </div>
 
                     <div>
-                        <h2 className="welcome-header">Welcome back !
-                        </h2>
-                        <p className="welcome-subtitle">
-                            You’re just a few steps away from landing your dream job. Keep track, stay organized, and
-                            make every application count. Let's make some progress today!
-                        </p>
+                        <h2 className="welcome-header">{t('welcomeBack')}</h2>
+                        <p className="welcome-subtitle">{t('welcomeSubtitle')}</p>
                     </div>
                 </div>
             </div>
             <div className="d-flex flex-row justify-content-around ">
                 <Calendar
+                    locale={lang === 'ar' ? 'ar' : lang === 'de' ? 'de-DE' : 'en-US'}
                     tileClassName={({date}) => {
                      // Check if the date is a positive meeting date
                          return positiveMeetingDates.includes(date.toDateString()) ? 'highlight-meeting' : null;
                     }}
                 />
                 <Form className="my-4">
-                    <Form.Label className="font-weight-bold">Find the Address:</Form.Label>
+                    <Form.Label className="font-weight-bold">{t('findAddress')}</Form.Label>
                     <InputGroup >
                         <Form.Control
                             type="text"
-                            placeholder="Enter an address"
+                            placeholder={t('enterAddress')}
                             value={address}
                             onChange={(e) => setAddress(e.target.value)}
                         />
 
-                            <Button variant="primary" onClick={searchGoogleMaps}>Search</Button>
+                            <Button variant="primary" onClick={searchGoogleMaps}>{t('search')}</Button>
 
                     </InputGroup>
                 </Form>
             </div>
             <br/>
             <hr/>
-            <h3>Company List</h3>
+            <h3>{t('companyList')}</h3>
             <Table responsive bordered hover>
                 <thead>
                 <tr>
-                    <th className="table-header-colour">Pending Company</th>
-                    <th className="table-header-colour">Waiting Company</th>
-                    <th className="table-header-colour">Negative Company</th>
-                    <th className="table-header-colour">Positive Company</th>
+                    <th className="table-header-colour">{t('pendingCompany')}</th>
+                    <th className="table-header-colour">{t('waitingCompany')}</th>
+                    <th className="table-header-colour">{t('negativeCompany')}</th>
+                    <th className="table-header-colour">{t('positiveCompany')}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -214,12 +213,12 @@ const CompanyTable: React.FC = () => {
             {selectedCompany && (
                 <Modal className="modal" show={showModal} onHide={() => setShowModal(false)}>
                     <Modal.Header closeButton>
-                        <Modal.Title>Edit Company Information</Modal.Title>
+                        <Modal.Title>{t('editCompany')}</Modal.Title>
                     </Modal.Header>
                     <Modal.Body>
                         <Form>
                             <Form.Group>
-                                <Form.Label className="modalLable">Company Name</Form.Label>
+                                <Form.Label className="modalLable">{t('lblCompanyName')}</Form.Label>
                                 <Form.Control
                                     type="text"
                                     name="name"
@@ -229,7 +228,7 @@ const CompanyTable: React.FC = () => {
                                 />
                             </Form.Group>
                             <Form.Group>
-                                <Form.Label className="modalLable">Contact Person</Form.Label>
+                                <Form.Label className="modalLable">{t('lblContactPerson')}</Form.Label>
                                 <Form.Control
                                     type="text"
                                     name="contactPerson"
@@ -239,7 +238,7 @@ const CompanyTable: React.FC = () => {
                                 />
                             </Form.Group>
                             <Form.Group>
-                                <Form.Label className="modalLable">Job Title</Form.Label>
+                                <Form.Label className="modalLable">{t('lblJobTitle')}</Form.Label>
                                 <Form.Control
                                     type="text"
                                     name="jobTitle"
@@ -249,7 +248,7 @@ const CompanyTable: React.FC = () => {
                                 />
                             </Form.Group>
                             <Form.Group>
-                                <Form.Label className="modalLable">Phone Number</Form.Label>
+                                <Form.Label className="modalLable">{t('lblPhone')}</Form.Label>
                                 <Form.Control
                                     type="text"
                                     name="phone"
@@ -259,7 +258,7 @@ const CompanyTable: React.FC = () => {
                                 />
                             </Form.Group>
                             <Form.Group>
-                                <Form.Label className="modalLable">Email </Form.Label>
+                                <Form.Label className="modalLable">{t('lblEmail')}</Form.Label>
                                 <Form.Control
                                     type="text"
                                     name="email"
@@ -269,7 +268,7 @@ const CompanyTable: React.FC = () => {
                                 />
                             </Form.Group>
                             <Form.Group>
-                                <Form.Label className="modalLable">Web Page</Form.Label>
+                                <Form.Label className="modalLable">{t('lblWebPage')}</Form.Label>
                                 <Form.Control
                                     type="text"
                                     name="companyWebPage"
@@ -279,21 +278,21 @@ const CompanyTable: React.FC = () => {
                                 />
                             </Form.Group>
                             <Form.Group>
-                                <Form.Label className="modalLableRed">Status</Form.Label>
+                                <Form.Label className="modalLableRed">{t('status')}</Form.Label>
                                 <Form.Control
                                     as="select"
                                     name="status"
                                     value={selectedCompany.status}
                                     onChange={handleChange}
                                 >
-                                    <option value="Pending">Pending</option>
-                                    <option value="Waiting">Waiting</option>
-                                    <option value="Negative">Negative</option>
-                                    <option value="Positive">Positive</option>
+                                    <option value="Pending">{t('pending')}</option>
+                                    <option value="Waiting">{t('waiting')}</option>
+                                    <option value="Negative">{t('negative')}</option>
+                                    <option value="Positive">{t('positive')}</option>
                                 </Form.Control>
                             </Form.Group>
                             <Form.Group>
-                                <Form.Label className="modalLable">Date</Form.Label>
+                                <Form.Label className="modalLable">{t('lblDate')}</Form.Label>
                                 <Form.Control
                                     type="date"
                                     name="date"
@@ -303,7 +302,7 @@ const CompanyTable: React.FC = () => {
                                 />
                             </Form.Group>
                             <Form.Group>
-                                <Form.Label className="modalLable">More Info</Form.Label>
+                                <Form.Label className="modalLable">{t('lblMoreInfo')}</Form.Label>
                                 <Form.Control
                                     as="textarea"
                                     name="moreInfo"
@@ -313,7 +312,7 @@ const CompanyTable: React.FC = () => {
                                 />
                             </Form.Group>
                             <Form.Group>
-                                <Form.Label className="modalLableRed">Meeting Date</Form.Label>
+                                <Form.Label className="modalLableRed">{t('meetingDate')}</Form.Label>
                                 <Form.Control
                                     type="date"
                                     name="meetingDate"
@@ -326,13 +325,13 @@ const CompanyTable: React.FC = () => {
                     </Modal.Body>
                     <Modal.Footer>
                         <Button variant="danger" onClick={handleDeleteCompany}>
-                            Delete
+                            {t('delete')}
                         </Button>
                         <Button variant="secondary" onClick={() => setShowModal(false)}>
-                            Cancel
+                            {t('cancel')}
                         </Button>
                         <Button variant="primary" onClick={handleSaveCompany}>
-                            Save
+                            {t('save')}
                         </Button>
                     </Modal.Footer>
                 </Modal>
