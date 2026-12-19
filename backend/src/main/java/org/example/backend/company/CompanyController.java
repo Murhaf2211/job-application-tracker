@@ -1,12 +1,22 @@
 package org.example.backend.company;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("api/companies")
+@RequestMapping("/api/companies")
 @RequiredArgsConstructor
 public class CompanyController {
 
@@ -18,21 +28,23 @@ public class CompanyController {
     }
 
     @PostMapping
-    public Company addCompany(@RequestBody Company company) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public Company addCompany(@Valid @RequestBody Company company) {
         return companyService.addCompany(company);
     }
 
     @PutMapping("/{id}")
-    public Company updateCompany(@PathVariable String id, @RequestBody Company company) {
+    public Company updateCompany(@PathVariable String id, @Valid @RequestBody Company company) {
         return companyService.updateCompany(id, company);
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteCompany(@PathVariable String id) {
         companyService.deleteCompany(id);
     }
 
-    @GetMapping("/{status}")
+    @GetMapping("/status/{status}")
     public List<Company> getCompaniesByStatus(@PathVariable String status) {
         return companyService.getCompaniesByStatus(status);
     }
