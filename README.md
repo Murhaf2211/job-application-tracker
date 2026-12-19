@@ -68,6 +68,35 @@ cd backend
 mvn test
 ```
 
+## Live-Demo / Deployment
+
+**Live-Demo:** _URL wird nach dem Deployment hier eingetragen._
+
+Die Anwendung läuft als ein einziger Docker-Service: Das Spring-Boot-Backend
+liefert die gebaute React-Oberfläche als statische Dateien aus und stellt
+gleichzeitig die REST-API unter `/api/**` bereit. Es ist kein separater
+Frontend-Host und kein CORS-Setup nötig. Als Datenbank dient ein kostenloser
+MongoDB-Atlas-Cluster, als Hosting der kostenlose Render-Tarif.
+
+### Deployment-Schritte
+
+1. **MongoDB Atlas:** Kostenlosen Cluster (M0) anlegen, einen
+   Datenbank-Benutzer erstellen und unter *Network Access* den Zugriff
+   erlauben (für die Demo `0.0.0.0/0`, da Render keine festen IPs hat).
+   Die Verbindungszeichenfolge (`mongodb+srv://...`) kopieren.
+2. **Render:** Auf [render.com](https://render.com) registrieren, GitHub
+   verbinden und *New → Blueprint* wählen. Dieses Repository auswählen;
+   Render liest die `render.yaml` und legt einen kostenlosen Docker-Web-Service an.
+3. **Umgebungsvariablen** beim Deployment setzen (werden abgefragt, stehen
+   nicht im Repository):
+   - `MONGO_URI` – Verbindungszeichenfolge aus Atlas
+   - `JWT_SECRET` – ein zufälliger Schlüssel mit mindestens 32 Zeichen
+4. Deploy abwarten und die von Render vergebene URL oben als Live-Demo eintragen.
+
+Hinweis: Im kostenlosen Render-Tarif fährt der Service bei Inaktivität
+herunter. Der erste Aufruf nach einer Pause kann daher bis zu einer Minute
+dauern (Cold Start).
+
 ## Hinweis zum Projektstand
 
 Registrierung und Login sind vollständig umgesetzt: Passwörter werden mit BCrypt gehasht, die API ist per JWT geschützt. Das Projekt ist ein Lern- und Abschlussprojekt und keine produktiv betriebene Anwendung.
