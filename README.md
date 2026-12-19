@@ -70,7 +70,7 @@ mvn test
 
 ## Live-Demo / Deployment
 
-**Live-Demo:** _URL wird nach dem Deployment hier eingetragen._
+**Live-Demo:** https://job-application-tracker-ql55.onrender.com (kostenloser Render-Tarif – der erste Aufruf nach Inaktivität kann bis zu einer Minute dauern, Cold Start)
 
 Die Anwendung läuft als ein einziger Docker-Service: Das Spring-Boot-Backend
 liefert die gebaute React-Oberfläche als statische Dateien aus und stellt
