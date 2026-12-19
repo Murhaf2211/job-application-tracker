@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Form, Button, Card, Container, Row, Col } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
+import api, { errorMessage } from '../api';
 
 
 interface LoginProps {
@@ -10,11 +11,20 @@ interface LoginProps {
 const Login: React.FC<LoginProps> = ({ onLogin }) => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
+    const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
 
-    const handleLogin = () => {
-        onLogin();
-        navigate('/home'); // Redirect to Home page
+    const handleLogin = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setError(null);
+        try {
+            const response = await api.post('/api/login', { username, password });
+            localStorage.setItem('token', response.data.token);
+            onLogin();
+            navigate('/home');
+        } catch (error) {
+            setError(errorMessage(error, 'Login failed. Please try again.'));
+        }
     };
 
     return (
@@ -48,6 +58,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
                                         required
                                     />
                                 </Form.Group>
+                                {error && <p className="text-danger text-center">{error}</p>}
                                 <Button variant="primary" type="submit" className="w-100 mt-3">
                                     Login
                                 </Button>
