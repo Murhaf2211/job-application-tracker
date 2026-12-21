@@ -7,6 +7,7 @@ import Register from './components/Register';
 import Home from './components/Home';
 import Footer from './components/Footer';
 import AppNavbar from "./components/Navbar";
+import { I18nProvider } from './i18n';
 
 const App: React.FC = () => {
     const [isAuthenticated, setIsAuthenticated] = useState(() => localStorage.getItem('token') !== null);
@@ -21,6 +22,7 @@ const App: React.FC = () => {
     };
 
     return (
+        <I18nProvider>
         <Router>
             <div>
                 <AppNavbar isAuthenticated={isAuthenticated} onLogout={handleLogout} />
@@ -34,6 +36,7 @@ const App: React.FC = () => {
                 <Footer />
             </div>
         </Router>
+        </I18nProvider>
     );
 };
 

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Form, Button, Card, Container, Row, Col } from 'react-bootstrap';
 import api, { errorMessage } from '../api';
 import { useNavigate } from 'react-router-dom';
+import { useI18n } from '../i18n';
 
 interface RegisterProps {
     onRegister: () => void;
@@ -14,6 +15,7 @@ const Register: React.FC<RegisterProps> = ({ onRegister }) => {
     const [email, setEmail] = useState('');
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
+    const { t } = useI18n();
 
     const handleRegister = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -30,7 +32,7 @@ const Register: React.FC<RegisterProps> = ({ onRegister }) => {
                 navigate('/home');
             }
         } catch (error) {
-            setError(errorMessage(error, 'Registration failed. Please try again.'));
+            setError(errorMessage(error, t('registerFailed')));
         }
     };
 
@@ -40,12 +42,12 @@ const Register: React.FC<RegisterProps> = ({ onRegister }) => {
                 <Col>
                     <Card style={{width: '24rem'}} className="shadow-sm">
                         <Card.Body>
-                            <h3 className="text-center text-primary mb-4">Register</h3>
+                            <h3 className="text-center text-primary mb-4">{t('register')}</h3>
                             <Form onSubmit={handleRegister}>
                                 <Form.Group controlId="name" className="mb-3">
                                     <Form.Control
                                         type="text"
-                                        placeholder="Enter name"
+                                        placeholder={t('name')}
                                         value={name}
                                         onChange={(e) => setName(e.target.value)}
                                         required
@@ -54,7 +56,7 @@ const Register: React.FC<RegisterProps> = ({ onRegister }) => {
                                 <Form.Group controlId="username" className="mb-3">
                                     <Form.Control
                                         type="text"
-                                        placeholder="Enter username"
+                                        placeholder={t('username')}
                                         value={username}
                                         onChange={(e) => setUsername(e.target.value)}
                                         required
@@ -63,7 +65,7 @@ const Register: React.FC<RegisterProps> = ({ onRegister }) => {
                                 <Form.Group controlId="email" className="mb-3">
                                     <Form.Control
                                         type="email"
-                                        placeholder="Enter email"
+                                        placeholder={t('email')}
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
                                         required
@@ -72,7 +74,7 @@ const Register: React.FC<RegisterProps> = ({ onRegister }) => {
                                 <Form.Group controlId="password" className="mb-3">
                                     <Form.Control
                                         type="password"
-                                        placeholder="Enter password (min. 8 characters)"
+                                        placeholder={t('passwordMin')}
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
                                         required
@@ -80,14 +82,14 @@ const Register: React.FC<RegisterProps> = ({ onRegister }) => {
                                 </Form.Group>
                                 {error && <p className="text-danger text-center">{error}</p>}
                                 <Button variant="primary" type="submit" className="w-100 mt-3">
-                                    Register
+                                    {t('register')}
                                 </Button>
                                 <Button
                                     variant="link"
                                     className="w-100 mt-2 text-decoration-none"
                                     onClick={() => navigate('/')}
                                 >
-                                    Cancel
+                                    {t('cancel')}
                                 </Button>
                             </Form>
                         </Card.Body>

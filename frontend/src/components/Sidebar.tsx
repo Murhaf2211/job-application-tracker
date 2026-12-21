@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { Button, Form } from 'react-bootstrap';
 import api, { errorMessage } from '../api';
 import './calendar.css';
+import { useI18n } from '../i18n';
 
 const Sidebar = () => {
+    const { t } = useI18n();
     const [error, setError] = useState<string | null>(null);
     const [formData, setFormData] = useState({
         name: '',
@@ -42,17 +44,17 @@ const Sidebar = () => {
                     meetingDate:''
                 });
             })
-            .catch(error => setError(errorMessage(error, 'Could not add company.')));
+            .catch(error => setError(errorMessage(error, t('couldNotAdd'))));
     };
 
     return (
         <div className="side-br p-4">
-            <h4 id="newCompany">New Company</h4><br/><hr/>
+            <h4 id="newCompany">{t('newCompany')}</h4><br/><hr/>
             <Form onSubmit={handleSubmit}>
                 <Form.Group className="mb-3">
                     <Form.Control
                         type="text"
-                        placeholder="Enter company name"
+                        placeholder={t('companyName')}
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
@@ -63,7 +65,7 @@ const Sidebar = () => {
                 <Form.Group className="mb-3">
                     <Form.Control
                         type="text"
-                        placeholder="Enter contact person"
+                        placeholder={t('contactPerson')}
                         name="contactPerson"
                         value={formData.contactPerson}
                         onChange={handleChange}
@@ -74,7 +76,7 @@ const Sidebar = () => {
                 <Form.Group className="mb-3">
                     <Form.Control
                         type="text"
-                        placeholder="Enter job title"
+                        placeholder={t('jobTitle')}
                         name="jobTitle"
                         value={formData.jobTitle}
                         onChange={handleChange}
@@ -85,7 +87,7 @@ const Sidebar = () => {
                 <Form.Group className="mb-3">
                     <Form.Control
                         type="text"
-                        placeholder="Enter phone number"
+                        placeholder={t('phone')}
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
@@ -95,7 +97,7 @@ const Sidebar = () => {
                 <Form.Group className="mb-3">
                     <Form.Control
                         type="email"
-                        placeholder="Enter email"
+                        placeholder={t('email')}
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
@@ -106,7 +108,7 @@ const Sidebar = () => {
                 <Form.Group className="mb-3">
                     <Form.Control
                         type="text"
-                        placeholder="Enter company web page"
+                        placeholder={t('companyWebPage')}
                         name="companyWebPage"
                         value={formData.companyWebPage}
                         onChange={handleChange}
@@ -115,17 +117,17 @@ const Sidebar = () => {
                 </Form.Group>
 
                 <Form.Group controlId="statusSelect">
-                    <Form.Label className="formlabel">Status</Form.Label>
+                    <Form.Label className="formlabel">{t('status')}</Form.Label>
                     <Form.Control
                         as="select"
                         name="status"
                         value={formData.status}
                         onChange={handleChange}
                     >
-                        <option value="Pending">Pending</option>
-                        <option value="Waiting">Waiting</option>
-                        <option value="Negative">Negative</option>
-                        <option value="Positive">Positive</option>
+                        <option value="Pending">{t('pending')}</option>
+                        <option value="Waiting">{t('waiting')}</option>
+                        <option value="Negative">{t('negative')}</option>
+                        <option value="Positive">{t('positive')}</option>
                     </Form.Control>
                 </Form.Group>
                 <br/>
@@ -145,14 +147,14 @@ const Sidebar = () => {
                     <Form.Control
                         as="textarea"
                         rows={3}
-                        placeholder="Enter additional information about the company"
+                        placeholder={t('moreInfoPlaceholder')}
                         name="moreInfo"
                         value={formData.moreInfo}
                         onChange={handleChange}
                     />
                 </Form.Group><br/>
                 <Form.Group controlId="meetingDate">
-                    <Form.Label className="formlabel">Meeting Date</Form.Label>
+                    <Form.Label className="formlabel">{t('meetingDate')}</Form.Label>
                     <Form.Control
                         type="date"
                         name="meetingDate"
@@ -165,7 +167,7 @@ const Sidebar = () => {
                 <hr/>
                 {error && <p className="text-danger">{error}</p>}
                 <Button variant="primary" type="submit">
-                    Add Company
+                    {t('addCompany')}
                 </Button>
             </Form>
         </div>

@@ -1,59 +1,63 @@
+**English** · [Deutsch](README.de.md) · [العربية](README.ar.md)
+
 # Job Application Tracker
 
-Eine Full-Stack-Webanwendung zur Verwaltung von Bewerbungen: Unternehmen mit Ansprechpartner, Stellenbezeichnung, Kontaktdaten, Status, Bewerbungsdatum und Gesprächstermin erfassen, bearbeiten und nach Status (Pending / Waiting / Negative / Positive) übersichtlich in Tabellen darstellen. Ein Kalender hebt die Gesprächstermine positiv verlaufender Bewerbungen hervor.
+A full-stack web application for managing job applications: record companies with a contact person, job title, contact details, status, application date and interview date, edit them, and view them clearly in tables grouped by status (Pending / Waiting / Negative / Positive). A calendar highlights the interview dates of applications that are progressing positively.
 
-Entstanden 2024 im Rahmen meiner Weiterbildung zum Java-Entwickler.
+Created in 2024 as part of my further training as a Java developer.
 
-## Technologien
+The user interface is available in English (default), German and Arabic, switchable in the navigation bar.
+
+## Technologies
 
 **Backend**
 - Java 21, Spring Boot 3.3.4 (Spring Web, Spring Security, Spring Data MongoDB)
-- JWT-Authentifizierung, BCrypt-Passwort-Hashing
+- JWT authentication, BCrypt password hashing
 - MongoDB
 - Maven, JUnit 5, Mockito, JaCoCo
-- GitHub Actions (Build & SonarCloud-Analyse)
+- GitHub Actions (build & SonarCloud analysis)
 
 **Frontend**
-- React 18 mit TypeScript, Vite
+- React 18 with TypeScript, Vite
 - React Router, Axios, Bootstrap / React-Bootstrap, React Calendar
 
-## Funktionen
+## Features
 
-- Registrierung und Login mit JWT; die Firmen-API ist nur mit gültigem Token erreichbar
-- Unternehmen anlegen, bearbeiten und löschen (CRUD über eine REST-API)
-- Übersichtliche Tabellen, getrennt nach Bewerbungsstatus
-- Kalenderansicht mit markierten Gesprächsterminen
-- Link zur Adresssuche des Unternehmens in Google Maps
-- Unit-Tests für die Service-Schicht des Backends
+- Registration and login with JWT; the companies API is only reachable with a valid token
+- Create, edit and delete companies (CRUD via a REST API)
+- Clear tables, separated by application status
+- Calendar view with highlighted interview dates
+- Link to look up the company's address in Google Maps
+- Unit tests for the backend service layer
 
-## REST-API
+## REST API
 
-| Methode | Pfad | Beschreibung |
+| Method | Path | Description |
 |---|---|---|
-| GET | `/api/companies` | Alle Unternehmen abrufen |
-| POST | `/api/companies` | Neues Unternehmen anlegen |
-| PUT | `/api/companies/{id}` | Unternehmen aktualisieren |
-| DELETE | `/api/companies/{id}` | Unternehmen löschen |
-| GET | `/api/companies/status/{status}` | Unternehmen nach Status filtern |
-| POST | `/api/register` | Neuen Benutzer registrieren (öffentlich, gibt JWT zurück) |
-| POST | `/api/login` | Anmelden (öffentlich, gibt JWT zurück) |
+| GET | `/api/companies` | Get all companies |
+| POST | `/api/companies` | Create a new company |
+| PUT | `/api/companies/{id}` | Update a company |
+| DELETE | `/api/companies/{id}` | Delete a company |
+| GET | `/api/companies/status/{status}` | Filter companies by status |
+| POST | `/api/register` | Register a new user (public, returns a JWT) |
+| POST | `/api/login` | Log in (public, returns a JWT) |
 
-## Lokal ausführen
+## Running locally
 
-Voraussetzungen: Java 21, Maven, Node.js/npm und eine erreichbare MongoDB.
+Prerequisites: Java 21, Maven, Node.js/npm and a reachable MongoDB.
 
-Backend (Port 8080):
+Backend (port 8080):
 
 ```bash
-export MONGO_URI="<MongoDB-Verbindungszeichenfolge>"
-export JWT_SECRET="<mindestens 32 Zeichen langer, geheimer Schlüssel>"
+export MONGO_URI="<MongoDB connection string>"
+export JWT_SECRET="<random secret, at least 32 characters>"
 cd backend
 mvn spring-boot:run
 ```
 
-`JWT_SECRET` ist Pflicht: ohne einen mindestens 32 Zeichen langen Schlüssel startet das Backend nicht. Optional kann `JWT_EXPIRATION_MS` die Token-Gültigkeit in Millisekunden setzen (Standard: 24 Stunden).
+`JWT_SECRET` is required: without a key of at least 32 characters the backend will not start. Optionally, `JWT_EXPIRATION_MS` sets the token lifetime in milliseconds (default: 24 hours).
 
-Frontend (Vite-Dev-Server, leitet `/api`-Anfragen an `localhost:8080` weiter):
+Frontend (Vite dev server, forwards `/api` requests to `localhost:8080`):
 
 ```bash
 cd frontend
@@ -61,42 +65,30 @@ npm install
 npm run dev
 ```
 
-Backend-Tests:
+Backend tests:
 
 ```bash
 cd backend
 mvn test
 ```
 
-## Live-Demo / Deployment
+## Live demo / deployment
 
-**Live-Demo:** https://job-application-tracker-ql55.onrender.com (kostenloser Render-Tarif – der erste Aufruf nach Inaktivität kann bis zu einer Minute dauern, Cold Start)
+**Live demo:** https://job-application-tracker-ql55.onrender.com (free Render plan – the first visit after inactivity can take up to a minute, cold start)
 
-Die Anwendung läuft als ein einziger Docker-Service: Das Spring-Boot-Backend
-liefert die gebaute React-Oberfläche als statische Dateien aus und stellt
-gleichzeitig die REST-API unter `/api/**` bereit. Es ist kein separater
-Frontend-Host und kein CORS-Setup nötig. Als Datenbank dient ein kostenloser
-MongoDB-Atlas-Cluster, als Hosting der kostenlose Render-Tarif.
+The application runs as a single Docker service: the Spring Boot backend serves the built React UI as static files and provides the REST API under `/api/**` at the same time. No separate frontend host and no CORS setup are needed. The database is a free MongoDB Atlas cluster, hosting is the free Render plan.
 
-### Deployment-Schritte
+### Deployment steps
 
-1. **MongoDB Atlas:** Kostenlosen Cluster (M0) anlegen, einen
-   Datenbank-Benutzer erstellen und unter *Network Access* den Zugriff
-   erlauben (für die Demo `0.0.0.0/0`, da Render keine festen IPs hat).
-   Die Verbindungszeichenfolge (`mongodb+srv://...`) kopieren.
-2. **Render:** Auf [render.com](https://render.com) registrieren, GitHub
-   verbinden und *New → Blueprint* wählen. Dieses Repository auswählen;
-   Render liest die `render.yaml` und legt einen kostenlosen Docker-Web-Service an.
-3. **Umgebungsvariablen** beim Deployment setzen (werden abgefragt, stehen
-   nicht im Repository):
-   - `MONGO_URI` – Verbindungszeichenfolge aus Atlas
-   - `JWT_SECRET` – ein zufälliger Schlüssel mit mindestens 32 Zeichen
-4. Deploy abwarten und die von Render vergebene URL oben als Live-Demo eintragen.
+1. **MongoDB Atlas:** Create a free cluster (M0), create a database user and allow access under *Network Access* (for the demo `0.0.0.0/0`, since Render has no fixed IPs). Copy the connection string (`mongodb+srv://...`).
+2. **Render:** Register at [render.com](https://render.com), connect GitHub and choose *New → Blueprint*. Select this repository; Render reads `render.yaml` and creates a free Docker web service.
+3. **Environment variables** set during deployment (prompted, not stored in the repository):
+   - `MONGO_URI` – connection string from Atlas
+   - `JWT_SECRET` – a random key of at least 32 characters
+4. Wait for the deploy and enter the URL assigned by Render above as the live demo.
 
-Hinweis: Im kostenlosen Render-Tarif fährt der Service bei Inaktivität
-herunter. Der erste Aufruf nach einer Pause kann daher bis zu einer Minute
-dauern (Cold Start).
+Note: On the free Render plan the service shuts down when inactive. The first visit after a pause can therefore take up to a minute (cold start).
 
-## Hinweis zum Projektstand
+## Project status note
 
-Registrierung und Login sind vollständig umgesetzt: Passwörter werden mit BCrypt gehasht, die API ist per JWT geschützt. Das Projekt ist ein Lern- und Abschlussprojekt und keine produktiv betriebene Anwendung.
+Registration and login are fully implemented: passwords are hashed with BCrypt and the API is protected by JWT. This project is a learning and graduation project, not a production-operated application. Companies are currently shared across users (no per-user scoping yet).

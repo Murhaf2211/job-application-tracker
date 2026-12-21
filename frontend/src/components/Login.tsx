@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Form, Button, Card, Container, Row, Col } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import api, { errorMessage } from '../api';
+import { useI18n } from '../i18n';
 
 
 interface LoginProps {
@@ -13,6 +14,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
+    const { t } = useI18n();
 
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -23,7 +25,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
             onLogin();
             navigate('/home');
         } catch (error) {
-            setError(errorMessage(error, 'Login failed. Please try again.'));
+            setError(errorMessage(error, t('loginFailed')));
         }
     };
 
@@ -33,17 +35,16 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
                 <Col>
                     <Card style={{width: '24rem'}} className="shadow-sm">
                         <Card.Body>
-                            <h1 className="text-center text-primary mb-4">Welcome to JAT</h1><hr/>
-                            <p className="text-center text-muted">Organize and track your job applications
-                                effortlessly!</p>
+                            <h1 className="text-center text-primary mb-4">{t('welcome')}</h1><hr/>
+                            <p className="text-center text-muted">{t('tagline')}</p>
                             <br/>
                             <br/>
-                            <p className="mb-3">Please sign in to continue:</p>
+                            <p className="mb-3">{t('signInPrompt')}</p>
                             <Form onSubmit={handleLogin}>
                                 <Form.Group controlId="username" className="mb-3">
                                     <Form.Control
                                         type="text"
-                                        placeholder="Enter username"
+                                        placeholder={t('username')}
                                         value={username}
                                         onChange={(e) => setUsername(e.target.value)}
                                         required
@@ -52,7 +53,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
                                 <Form.Group controlId="password" className="mb-3">
                                     <Form.Control
                                         type="password"
-                                        placeholder="Enter password"
+                                        placeholder={t('password')}
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
                                         required
@@ -60,7 +61,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
                                 </Form.Group>
                                 {error && <p className="text-danger text-center">{error}</p>}
                                 <Button variant="primary" type="submit" className="w-100 mt-3">
-                                    Login
+                                    {t('login')}
                                 </Button>
                                 <hr/>
                                 <Button
@@ -68,7 +69,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
                                     className="w-100 mt-2 text-decoration-none"
                                     onClick={() => navigate('/register')}
                                 >
-                                    Create an Account
+                                    {t('createAccount')}
                                 </Button>
                             </Form>
                         </Card.Body>
